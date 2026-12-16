@@ -44,6 +44,11 @@ it('builds UserResource form schema, table columns, and page header actions', fu
         {
             return $this->getHeaderActions();
         }
+
+        public function setTableInstance(Table $table): void
+        {
+            $this->table = $table;
+        }
     };
 
     $editPage = new class() extends EditUser
@@ -82,6 +87,7 @@ it('builds UserResource form schema, table columns, and page header actions', fu
 
     // Build and inspect table definition including IconColumn state callback
     $table = UserResource::table(Table::make($listPage));
+    $listPage->setTableInstance($table);
     $columns = $table->getColumns();
     expect(array_keys($columns))->toBe(['name', 'email', 'roles.name', 'email_verified_at', 'created_at']);
 
